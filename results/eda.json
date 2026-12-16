@@ -1,0 +1,232 @@
+{
+ "QED": {
+  "rows": 360,
+  "rows_per_file": {
+   "QED-2-to-2-diag-TreeLevel-0.txt": 54,
+   "QED-2-to-2-diag-TreeLevel-1.txt": 50,
+   "QED-2-to-2-diag-TreeLevel-2.txt": 46,
+   "QED-2-to-2-diag-TreeLevel-3.txt": 42,
+   "QED-2-to-2-diag-TreeLevel-4.txt": 38,
+   "QED-2-to-2-diag-TreeLevel-5.txt": 34,
+   "QED-2-to-2-diag-TreeLevel-6.txt": 30,
+   "QED-2-to-2-diag-TreeLevel-7.txt": 26,
+   "QED-2-to-2-diag-TreeLevel-8.txt": 22,
+   "QED-2-to-2-diag-TreeLevel-9.txt": 18
+  },
+  "max_raw_index_number": 32781,
+  "max_index_number_after_renumber": 12,
+  "tokenization": {
+   "raw indices": {
+    "input": {
+     "vocab": 3162,
+     "max_len": 167,
+     "mean_len": 118.6,
+     "p95_len": 165
+    },
+    "target": {
+     "vocab": 32,
+     "max_len": 130,
+     "mean_len": 92.5,
+     "p95_len": 128
+    }
+   },
+   "renumbered indices": {
+    "input": {
+     "vocab": 148,
+     "max_len": 167,
+     "mean_len": 118.6,
+     "p95_len": 165
+    },
+    "target": {
+     "vocab": 32,
+     "max_len": 130,
+     "mean_len": 92.5,
+     "p95_len": 128
+    }
+   },
+   "index classes": {
+    "input": {
+     "vocab": 63,
+     "max_len": 167,
+     "mean_len": 118.6,
+     "p95_len": 165
+    },
+    "target": {
+     "vocab": 32,
+     "max_len": 130,
+     "mean_len": 92.5,
+     "p95_len": 128
+    }
+   },
+   "index classes + flavor": {
+    "input": {
+     "vocab": 49,
+     "max_len": 167,
+     "mean_len": 118.6,
+     "p95_len": 165
+    },
+    "target": {
+     "vocab": 25,
+     "max_len": 130,
+     "mean_len": 92.5,
+     "p95_len": 128
+    }
+   },
+   "index classes + flavor, canonical prefix target": {
+    "input": {
+     "vocab": 49,
+     "max_len": 167,
+     "mean_len": 118.6,
+     "p95_len": 165
+    },
+    "target": {
+     "vocab": 23,
+     "max_len": 72,
+     "mean_len": 64.9,
+     "p95_len": 71
+    }
+   }
+  },
+  "unique_targets_raw": 162,
+  "unique_targets_canonical": 162,
+  "problem_groups": 27,
+  "group_sizes": [
+   36,
+   36,
+   36,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   12,
+   12,
+   12,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3
+  ],
+  "random_split_test_leakage_mean": 0.9966666666666666,
+  "random_split_test_leakage_min": 0.9166666666666666,
+  "true_targets_pass_physics_checks": 1.0,
+  "rows_with_2plus_external_gluons": 0
+ },
+ "QCD": {
+  "rows": 234,
+  "rows_per_file": {
+   "QCD-2-to-2-diag-TreeLevel-0.txt": 46,
+   "QCD-2-to-2-diag-TreeLevel-1.txt": 42,
+   "QCD-2-to-2-diag-TreeLevel-2.txt": 38,
+   "QCD-2-to-2-diag-TreeLevel-3.txt": 34,
+   "QCD-2-to-2-diag-TreeLevel-4.txt": 30,
+   "QCD-2-to-2-diag-TreeLevel-5.txt": 26,
+   "QCD-2-to-2-diag-TreeLevel-6.txt": 18
+  },
+  "max_raw_index_number": 31354,
+  "max_index_number_after_renumber": 110,
+  "tokenization": {
+   "raw indices": {
+    "input": {
+     "vocab": 6406,
+     "max_len": 1646,
+     "mean_len": 415.9,
+     "p95_len": 1304
+    },
+    "target": {
+     "vocab": 32,
+     "max_len": 1748,
+     "mean_len": 459.2,
+     "p95_len": 1748
+    }
+   },
+   "renumbered indices": {
+    "input": {
+     "vocab": 543,
+     "max_len": 1646,
+     "mean_len": 415.9,
+     "p95_len": 1304
+    },
+    "target": {
+     "vocab": 32,
+     "max_len": 1748,
+     "mean_len": 459.2,
+     "p95_len": 1748
+    }
+   },
+   "index classes": {
+    "input": {
+     "vocab": 162,
+     "max_len": 1646,
+     "mean_len": 415.9,
+     "p95_len": 1304
+    },
+    "target": {
+     "vocab": 32,
+     "max_len": 1748,
+     "mean_len": 459.2,
+     "p95_len": 1748
+    }
+   },
+   "index classes + flavor": {
+    "input": {
+     "vocab": 153,
+     "max_len": 1646,
+     "mean_len": 415.9,
+     "p95_len": 1304
+    },
+    "target": {
+     "vocab": 28,
+     "max_len": 1748,
+     "mean_len": 459.2,
+     "p95_len": 1748
+    }
+   },
+   "index classes + flavor, canonical prefix target": {
+    "input": {
+     "vocab": 153,
+     "max_len": 1646,
+     "mean_len": 415.9,
+     "p95_len": 1304
+    },
+    "target": {
+     "vocab": 26,
+     "max_len": 91,
+     "mean_len": 69.7,
+     "p95_len": 91
+    }
+   }
+  },
+  "unique_targets_raw": 118,
+  "unique_targets_canonical": 99,
+  "problem_groups": 10,
+  "group_sizes": [
+   60,
+   36,
+   36,
+   36,
+   30,
+   12,
+   6,
+   6,
+   6,
+   6
+  ],
+  "random_split_test_leakage_mean": 1.0,
+  "random_split_test_leakage_min": 1.0,
+  "true_targets_pass_physics_checks": 1.0,
+  "rows_with_2plus_external_gluons": 144
+ }
+}

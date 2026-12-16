@@ -1,0 +1,1444 @@
+{
+ "config": {
+  "name": "A0_vanilla",
+  "theory": "QED",
+  "split": "random",
+  "seed": 0,
+  "prep": {
+   "index_mode": "renumber",
+   "flavor_abstraction": false,
+   "target": "raw"
+  },
+  "augment": false,
+  "grammar": false,
+  "shuffle_labels": false,
+  "model": {
+   "d_model": 256,
+   "n_heads": 8,
+   "n_enc": 3,
+   "n_dec": 3,
+   "d_ff": 1024,
+   "dropout": 0.1,
+   "max_len": 4096
+  },
+  "train": {
+   "epochs": 300,
+   "batch_size": 8,
+   "lr": 0.0003,
+   "weight_decay": 0.01,
+   "warmup_frac": 0.05,
+   "label_smoothing": 0.0,
+   "grad_clip": 1.0,
+   "eval_every": 10,
+   "patience": 1000,
+   "max_tgt_len": 174,
+   "beam": 5
+  }
+ },
+ "info": {
+  "n_train_rows": 288,
+  "n_val": 36,
+  "n_test": 36,
+  "n_train_examples": 288,
+  "test_leakage": 1.0,
+  "val_leakage": 1.0,
+  "n_params": 5587748,
+  "src_vocab": 151,
+  "tgt_vocab": 36,
+  "max_src_len": 167,
+  "max_tgt_len": 130,
+  "train_seconds": 571.2477741241455
+ },
+ "history": [
+  {
+   "epoch": 10,
+   "train_loss": 1.0848688698477216,
+   "val_loss": 1.009421216117011,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 20,
+   "train_loss": 0.5093888723187976,
+   "val_loss": 0.4688544405831231,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 30,
+   "train_loss": 0.35571179290612537,
+   "val_loss": 0.32954689529207015,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 40,
+   "train_loss": 0.2812429542342822,
+   "val_loss": 0.21698295738961962,
+   "val_seq_acc": 0.08333333333333333
+  },
+  {
+   "epoch": 50,
+   "train_loss": 0.21388354349053568,
+   "val_loss": 0.16065922048356798,
+   "val_seq_acc": 0.19444444444444445
+  },
+  {
+   "epoch": 60,
+   "train_loss": 0.17167327480597627,
+   "val_loss": 0.13558196359210545,
+   "val_seq_acc": 0.3333333333333333
+  },
+  {
+   "epoch": 70,
+   "train_loss": 0.13968463852587673,
+   "val_loss": 0.09805224670304193,
+   "val_seq_acc": 0.3055555555555556
+  },
+  {
+   "epoch": 80,
+   "train_loss": 0.11226725886161956,
+   "val_loss": 0.08450854652457768,
+   "val_seq_acc": 0.4444444444444444
+  },
+  {
+   "epoch": 90,
+   "train_loss": 0.10755253557322754,
+   "val_loss": 0.06762269553211,
+   "val_seq_acc": 0.4166666666666667
+  },
+  {
+   "epoch": 100,
+   "train_loss": 0.08730632863524887,
+   "val_loss": 0.053791998161209956,
+   "val_seq_acc": 0.5
+  },
+  {
+   "epoch": 110,
+   "train_loss": 0.0703621524411978,
+   "val_loss": 0.07882093886534373,
+   "val_seq_acc": 0.5
+  },
+  {
+   "epoch": 120,
+   "train_loss": 0.07167935314484769,
+   "val_loss": 0.030650222053130467,
+   "val_seq_acc": 0.5277777777777778
+  },
+  {
+   "epoch": 130,
+   "train_loss": 0.045341608554331794,
+   "val_loss": 0.0284735221001837,
+   "val_seq_acc": 0.5277777777777778
+  },
+  {
+   "epoch": 140,
+   "train_loss": 0.0417576797448823,
+   "val_loss": 0.028674636863999896,
+   "val_seq_acc": 0.5277777777777778
+  },
+  {
+   "epoch": 150,
+   "train_loss": 0.03659347376217031,
+   "val_loss": 0.018508827934662502,
+   "val_seq_acc": 0.5555555555555556
+  },
+  {
+   "epoch": 160,
+   "train_loss": 0.038238693208162054,
+   "val_loss": 0.023011304024193022,
+   "val_seq_acc": 0.5833333333333334
+  },
+  {
+   "epoch": 170,
+   "train_loss": 0.03247839326892669,
+   "val_loss": 0.013677290123369958,
+   "val_seq_acc": 0.6666666666666666
+  },
+  {
+   "epoch": 180,
+   "train_loss": 0.02694313739064253,
+   "val_loss": 0.013230705012877783,
+   "val_seq_acc": 0.5555555555555556
+  },
+  {
+   "epoch": 190,
+   "train_loss": 0.027003254477878928,
+   "val_loss": 0.015139383988247978,
+   "val_seq_acc": 0.5555555555555556
+  },
+  {
+   "epoch": 200,
+   "train_loss": 0.021680019275259435,
+   "val_loss": 0.011871598040064177,
+   "val_seq_acc": 0.6388888888888888
+  },
+  {
+   "epoch": 210,
+   "train_loss": 0.01899606610984645,
+   "val_loss": 0.01106613501906395,
+   "val_seq_acc": 0.6388888888888888
+  },
+  {
+   "epoch": 220,
+   "train_loss": 0.019505413474689703,
+   "val_loss": 0.011446731785933176,
+   "val_seq_acc": 0.75
+  },
+  {
+   "epoch": 230,
+   "train_loss": 0.016295196752050996,
+   "val_loss": 0.016781504369444318,
+   "val_seq_acc": 0.5555555555555556
+  },
+  {
+   "epoch": 240,
+   "train_loss": 0.015226862155638324,
+   "val_loss": 0.010349750932719972,
+   "val_seq_acc": 0.7777777777777778
+  },
+  {
+   "epoch": 250,
+   "train_loss": 0.015938199434054293,
+   "val_loss": 0.00914045681969987,
+   "val_seq_acc": 0.7777777777777778
+  },
+  {
+   "epoch": 260,
+   "train_loss": 0.014964693245322755,
+   "val_loss": 0.009036752291851573,
+   "val_seq_acc": 0.75
+  },
+  {
+   "epoch": 270,
+   "train_loss": 0.01373389407268001,
+   "val_loss": 0.009006367065012455,
+   "val_seq_acc": 0.7222222222222222
+  },
+  {
+   "epoch": 280,
+   "train_loss": 0.013630043258470122,
+   "val_loss": 0.008963329510556327,
+   "val_seq_acc": 0.7222222222222222
+  },
+  {
+   "epoch": 290,
+   "train_loss": 0.013764360453933477,
+   "val_loss": 0.009428771937059032,
+   "val_seq_acc": 0.5555555555555556
+  },
+  {
+   "epoch": 300,
+   "train_loss": 0.013741762383385018,
+   "val_loss": 0.009394123839835325,
+   "val_seq_acc": 0.5555555555555556
+  }
+ ],
+ "test": {
+  "greedy": {
+   "summary": {
+    "n": 36,
+    "exact": 0.7777777777777778,
+    "exact_ci": [
+     0.6191498017214091,
+     0.882838070251604
+    ],
+    "numeq": 0.7777777777777778,
+    "numeq_ci": [
+     0.6191498017214091,
+     0.882838070251604
+    ],
+    "valid": 0.8611111111111112,
+    "valid_ci": [
+     0.7134014871960681,
+     0.9391827463688489
+    ],
+    "physics_ok": 0.8611111111111112,
+    "physics_ok_ci": [
+     0.7134014871960681,
+     0.9391827463688489
+    ],
+    "token_acc": 0.9408657812133919
+   },
+   "seconds": 2.7342050075531006,
+   "rows": [
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:20",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:37",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:48",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 124,
+     "len_true": 124
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:50",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 124,
+     "len_true": 124
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:51",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9051724137931034,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 115,
+     "len_true": 116
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-1.txt:17",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-1.txt:21",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:0",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9850746268656716,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 67,
+     "len_true": 67
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:7",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:24",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:28",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:40",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9032258064516129,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 123,
+     "len_true": 124
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:5",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9008264462809917,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 120,
+     "len_true": 121
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:11",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:19",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:31",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 130,
+     "len_true": 130
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:33",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 130,
+     "len_true": 130
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:5",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9852941176470589,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:15",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:23",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 76,
+     "len_true": 76
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:30",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 120,
+     "len_true": 120
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:11",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:14",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:18",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 76,
+     "len_true": 76
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:28",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9083333333333333,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 119,
+     "len_true": 120
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:31",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 128,
+     "len_true": 128
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-6.txt:8",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 121,
+     "len_true": 121
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-6.txt:18",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 122,
+     "len_true": 122
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-6.txt:22",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 122,
+     "len_true": 122
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:4",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:14",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 122,
+     "len_true": 122
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:18",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 122,
+     "len_true": 122
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:22",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 130,
+     "len_true": 130
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-9.txt:4",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.2672413793103448,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 113,
+     "len_true": 116
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-9.txt:9",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.016,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 122,
+     "len_true": 125
+    }
+   ]
+  },
+  "beam": {
+   "summary": {
+    "n": 36,
+    "exact": 0.4444444444444444,
+    "exact_ci": [
+     0.2954102987654314,
+     0.6041921268399659
+    ],
+    "numeq": 0.4444444444444444,
+    "numeq_ci": [
+     0.2954102987654314,
+     0.6041921268399659
+    ],
+    "valid": 0.5,
+    "valid_ci": [
+     0.34474067624730526,
+     0.6552593237526947
+    ],
+    "physics_ok": 0.5,
+    "physics_ok_ci": [
+     0.34474067624730526,
+     0.6552593237526947
+    ],
+    "token_acc": 0.909873630599213
+   },
+   "seconds": 27.615697145462036,
+   "rows": [
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:20",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:37",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:48",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9032258064516129,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 123,
+     "len_true": 124
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:50",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9032258064516129,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 123,
+     "len_true": 124
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:51",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9051724137931034,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 115,
+     "len_true": 116
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-1.txt:17",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-1.txt:21",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:0",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9850746268656716,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 67,
+     "len_true": 67
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:7",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:24",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:28",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:40",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9032258064516129,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 123,
+     "len_true": 124
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:5",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9008264462809917,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 120,
+     "len_true": 121
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:11",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:19",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:31",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9076923076923077,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 129,
+     "len_true": 130
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:33",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9076923076923077,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 129,
+     "len_true": 130
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:5",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9852941176470589,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:15",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:23",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 76,
+     "len_true": 76
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:30",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9083333333333333,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 119,
+     "len_true": 120
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:11",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:14",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:18",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 76,
+     "len_true": 76
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:28",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9083333333333333,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 119,
+     "len_true": 120
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:31",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.90625,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 127,
+     "len_true": 128
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-6.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9008264462809917,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 120,
+     "len_true": 121
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-6.txt:18",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9098360655737705,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 121,
+     "len_true": 122
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-6.txt:22",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9098360655737705,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 121,
+     "len_true": 122
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:4",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:14",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9098360655737705,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 121,
+     "len_true": 122
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:18",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9098360655737705,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 121,
+     "len_true": 122
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:22",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9076923076923077,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 129,
+     "len_true": 130
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-9.txt:4",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.2672413793103448,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 117,
+     "len_true": 116
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-9.txt:9",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.016,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 121,
+     "len_true": 125
+    }
+   ]
+  },
+  "beam+physics": {
+   "summary": {
+    "n": 36,
+    "exact": 0.8888888888888888,
+    "exact_ci": [
+     0.7468487098496367,
+     0.9559343109125816
+    ],
+    "numeq": 0.8888888888888888,
+    "numeq_ci": [
+     0.7468487098496367,
+     0.9559343109125816
+    ],
+    "valid": 0.9722222222222222,
+    "valid_ci": [
+     0.8582996626496918,
+     0.9950797197044302
+    ],
+    "physics_ok": 0.9722222222222222,
+    "physics_ok_ci": [
+     0.8582996626496918,
+     0.9950797197044302
+    ],
+    "truth_in_beam": 0.9722222222222222,
+    "truth_in_beam_ci": [
+     0.8582996626496918,
+     0.9950797197044302
+    ],
+    "token_acc": 0.9514891701061963
+   },
+   "seconds": 27.615697145462036,
+   "rows": [
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:20",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:37",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:48",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 124,
+     "len_true": 124,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:50",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 124,
+     "len_true": 124,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-0.txt:51",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 116,
+     "len_true": 116,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-1.txt:17",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-1.txt:21",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:0",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9850746268656716,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 67,
+     "len_true": 67,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:7",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:24",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:28",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 74,
+     "len_true": 74,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-2.txt:40",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 124,
+     "len_true": 124,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:5",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:8",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 121,
+     "len_true": 121,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:11",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:19",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:31",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 130,
+     "len_true": 130,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-3.txt:33",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 130,
+     "len_true": 130,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:5",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.9852941176470589,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:15",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:23",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 76,
+     "len_true": 76,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-4.txt:30",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 120,
+     "len_true": 120,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:11",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:14",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 75,
+     "len_true": 75,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:18",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 76,
+     "len_true": 76,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:28",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 120,
+     "len_true": 120,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-5.txt:31",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 128,
+     "len_true": 128,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-6.txt:8",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 121,
+     "len_true": 121,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-6.txt:18",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 122,
+     "len_true": 122,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-6.txt:22",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 122,
+     "len_true": 122,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:4",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 68,
+     "len_true": 68,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:14",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 122,
+     "len_true": 122,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:18",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 122,
+     "len_true": 122,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-7.txt:22",
+     "exact": true,
+     "numeq": true,
+     "token_acc": 1.0,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 130,
+     "len_true": 130,
+     "truth_in_beam": true
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-9.txt:4",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.2672413793103448,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 117,
+     "len_true": 116,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QED-2-to-2-diag-TreeLevel-9.txt:9",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.016,
+     "valid": true,
+     "physics_ok": true,
+     "len_pred": 122,
+     "len_true": 125,
+     "truth_in_beam": true
+    }
+   ]
+  }
+ }
+}

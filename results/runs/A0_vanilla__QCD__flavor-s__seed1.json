@@ -1,0 +1,1882 @@
+{
+ "config": {
+  "name": "A0_vanilla",
+  "theory": "QCD",
+  "split": "flavor:s",
+  "seed": 1,
+  "prep": {
+   "index_mode": "renumber",
+   "flavor_abstraction": false,
+   "target": "raw"
+  },
+  "augment": false,
+  "grammar": false,
+  "shuffle_labels": false,
+  "model": {
+   "d_model": 128,
+   "n_heads": 4,
+   "n_enc": 2,
+   "n_dec": 2,
+   "d_ff": 256,
+   "dropout": 0.1,
+   "max_len": 4096
+  },
+  "train": {
+   "epochs": 100,
+   "batch_size": 8,
+   "lr": 0.002,
+   "weight_decay": 0.01,
+   "warmup_frac": 0.05,
+   "label_smoothing": 0.0,
+   "grad_clip": 1.0,
+   "eval_every": 10,
+   "patience": 5,
+   "max_tgt_len": 2277,
+   "beam": 5
+  }
+ },
+ "info": {
+  "n_train_rows": 157,
+  "n_val": 23,
+  "n_test": 54,
+  "n_train_examples": 157,
+  "test_leakage": 1.0,
+  "val_leakage": 1.0,
+  "n_params": 740131,
+  "src_vocab": 532,
+  "tgt_vocab": 35,
+  "max_src_len": 1646,
+  "max_tgt_len": 1748,
+  "train_seconds": 3447.538791179657
+ },
+ "history": [
+  {
+   "epoch": 10,
+   "train_loss": 1.1579346459382658,
+   "val_loss": 1.3819583654403687,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 20,
+   "train_loss": 0.973453375184612,
+   "val_loss": 1.1707448959350586,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 30,
+   "train_loss": 0.8887449434608411,
+   "val_loss": 1.1366525888442993,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 40,
+   "train_loss": 0.8343046280988462,
+   "val_loss": 1.1089402437210083,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 50,
+   "train_loss": 0.7770273852500187,
+   "val_loss": 1.068847894668579,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 60,
+   "train_loss": 0.7222713421864114,
+   "val_loss": 1.0224858522415161,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 70,
+   "train_loss": 0.6936948686648327,
+   "val_loss": 1.0090620517730713,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 80,
+   "train_loss": 0.6601352547384371,
+   "val_loss": 0.9854467511177063,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 90,
+   "train_loss": 0.643796191094028,
+   "val_loss": 0.9777732491493225,
+   "val_seq_acc": 0.0
+  },
+  {
+   "epoch": 100,
+   "train_loss": 0.6422641763261928,
+   "val_loss": 0.9767676591873169,
+   "val_seq_acc": 0.0
+  }
+ ],
+ "test": {
+  "greedy": {
+   "summary": {
+    "n": 54,
+    "exact": 0.0,
+    "exact_ci": [
+     6.938893903907228e-18,
+     0.06641586678100189
+    ],
+    "numeq": 0.0,
+    "numeq_ci": [
+     6.938893903907228e-18,
+     0.06641586678100189
+    ],
+    "valid": 0.018518518518518517,
+    "valid_ci": [
+     0.0032764033153519848,
+     0.09771665358487208
+    ],
+    "physics_ok": 0.0,
+    "physics_ok_ci": [
+     6.938893903907228e-18,
+     0.06641586678100189
+    ],
+    "token_acc": 0.18969260661683277
+   },
+   "seconds": 550.7734014987946,
+   "rows": [
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:1",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.14785992217898833,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 444,
+     "len_true": 257
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:12",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08300395256916997,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 255,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:13",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.16733067729083664,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 158,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:14",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.05533596837944664,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 127,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:15",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08300395256916997,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 140,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:1",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.0694980694980695,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 1854,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.15139442231075698,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:9",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.09486166007905138,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:10",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.15019762845849802,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 1166,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:11",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.09486166007905138,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:0",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.10038610038610038,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 341,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:1",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.1517509727626459,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 1664,
+     "len_true": 257
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.13618677042801555,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 289,
+     "len_true": 257
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:3",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.05405405405405406,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 304,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:4",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.0888030888030888,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 341,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:5",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.0991136180499597,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1241
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:6",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.3140495867768595,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 156,
+     "len_true": 121
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:7",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.16,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 119,
+     "len_true": 125
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.13147410358565736,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 313,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:9",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.1067193675889328,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 615,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:10",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.13545816733067728,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 233,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:11",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.1752988047808765,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 355,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:12",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.07905138339920949,
+     "valid": true,
+     "physics_ok": false,
+     "len_pred": 157,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:13",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.10756972111553785,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 161,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:14",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.07509881422924901,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 152,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:15",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.12350597609561753,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 162,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:16",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.12749003984063745,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 186,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:17",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.11155378486055777,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 166,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:18",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.1553784860557769,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 430,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:19",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.12648221343873517,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 243,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:20",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.07151029748283753,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1748
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:21",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.49206349206349204,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 110,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:22",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.6440677966101694,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 112,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:23",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.07769591426657736,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1493
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:24",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.3050847457627119,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 112,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:25",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.49206349206349204,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 110,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:26",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.07379862700228833,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1748
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:27",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.3050847457627119,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 112,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:28",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.49206349206349204,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 110,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:29",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.06898861352980576,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1493
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:30",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.3968253968253968,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 124,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:31",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.5338983050847458,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 130,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:32",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.087073007367716,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1493
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:33",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.3968253968253968,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 120,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:34",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.5338983050847458,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 115,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:35",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08810068649885583,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1748
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:36",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.5873015873015873,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 131,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:37",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.4322033898305085,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 131,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-3.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.07335907335907337,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-4.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.09652509652509653,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 421,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-5.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.07722007722007722,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 716,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-6.txt:6",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08714408973252805,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1159
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-6.txt:7",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.07627118644067797,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 107,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-6.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.0975609756097561,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 125,
+     "len_true": 123
+    }
+   ]
+  },
+  "beam": {
+   "summary": {
+    "n": 54,
+    "exact": 0.0,
+    "exact_ci": [
+     6.938893903907228e-18,
+     0.06641586678100189
+    ],
+    "numeq": 0.0,
+    "numeq_ci": [
+     6.938893903907228e-18,
+     0.06641586678100189
+    ],
+    "valid": 0.05555555555555555,
+    "valid_ci": [
+     0.019072922503838907,
+     0.15107451463482943
+    ],
+    "physics_ok": 0.0,
+    "physics_ok_ci": [
+     6.938893903907228e-18,
+     0.06641586678100189
+    ],
+    "token_acc": 0.20903427512096104
+   },
+   "seconds": 448.5535297393799,
+   "rows": [
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:1",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.2529182879377432,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 274,
+     "len_true": 257
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:12",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.09090909090909091,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 160,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:13",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.12350597609561753,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 155,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:14",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.11857707509881422,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 241,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:15",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.10276679841897234,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 186,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:1",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.15444015444015444,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 340,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.2151394422310757,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 1454,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:9",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.1067193675889328,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 1116,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:10",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.09486166007905138,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 784,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:11",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.1067193675889328,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 562,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:0",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.04247104247104247,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 353,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:1",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.12062256809338522,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 518,
+     "len_true": 257
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.17898832684824903,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 511,
+     "len_true": 257
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:3",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08494208494208494,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 241,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:4",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08108108108108109,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 980,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:5",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.0958904109589041,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1241
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:6",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.2727272727272727,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 92,
+     "len_true": 121
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:7",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.144,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 110,
+     "len_true": 125
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.11952191235059761,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 424,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:9",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.13043478260869565,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 563,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:10",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.1593625498007968,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 531,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:11",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.11155378486055777,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 519,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:12",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.05928853754940711,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 149,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:13",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.099601593625498,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 164,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:14",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.07905138339920949,
+     "valid": true,
+     "physics_ok": false,
+     "len_pred": 151,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:15",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.10358565737051793,
+     "valid": true,
+     "physics_ok": false,
+     "len_pred": 157,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:16",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.05976095617529881,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 182,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:17",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.13147410358565736,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 470,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:18",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.14342629482071714,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 185,
+     "len_true": 251
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:19",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08300395256916997,
+     "valid": true,
+     "physics_ok": false,
+     "len_pred": 179,
+     "len_true": 253
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:20",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.09153318077803203,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1748
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:21",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.7301587301587301,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 150,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:22",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.6440677966101694,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 107,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:23",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08238446081714669,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1493
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:24",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.6440677966101694,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 112,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:25",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.5793650793650794,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 117,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:26",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08352402745995423,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2083,
+     "len_true": 1748
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:27",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.6271186440677966,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 120,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:28",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.42063492063492064,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 97,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:29",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.05023442732752847,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 889,
+     "len_true": 1493
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:30",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.5,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 121,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:31",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.6101694915254238,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 117,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:32",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.046215673141326186,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 875,
+     "len_true": 1493
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:33",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.4126984126984127,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 117,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:34",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.6101694915254238,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 117,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:35",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.06636155606407322,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1748
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:36",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.4126984126984127,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 117,
+     "len_true": 126
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:37",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.3983050847457627,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 116,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-3.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.09266409266409266,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 204,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-4.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.05019305019305019,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 147,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-5.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.10038610038610038,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 629,
+     "len_true": 259
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-6.txt:6",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.0638481449525453,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1159
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-6.txt:7",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.2711864406779661,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 115,
+     "len_true": 118
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-6.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.032520325203252036,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 98,
+     "len_true": 123
+    }
+   ]
+  },
+  "beam+physics": {
+   "summary": {
+    "n": 54,
+    "exact": 0.0,
+    "exact_ci": [
+     6.938893903907228e-18,
+     0.06641586678100189
+    ],
+    "numeq": 0.0,
+    "numeq_ci": [
+     6.938893903907228e-18,
+     0.06641586678100189
+    ],
+    "valid": 0.09259259259259259,
+    "valid_ci": [
+     0.040200542070567336,
+     0.1991012753065453
+    ],
+    "physics_ok": 0.0,
+    "physics_ok_ci": [
+     6.938893903907228e-18,
+     0.06641586678100189
+    ],
+    "truth_in_beam": 0.0,
+    "truth_in_beam_ci": [
+     6.938893903907228e-18,
+     0.06641586678100189
+    ],
+    "token_acc": 0.20903427512096104
+   },
+   "seconds": 448.5535297393799,
+   "rows": [
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:1",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.2529182879377432,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 274,
+     "len_true": 257,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:12",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.09090909090909091,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 160,
+     "len_true": 253,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:13",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.12350597609561753,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 155,
+     "len_true": 251,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:14",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.11857707509881422,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 241,
+     "len_true": 253,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-0.txt:15",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.10276679841897234,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 186,
+     "len_true": 253,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:1",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.15444015444015444,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 340,
+     "len_true": 259,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.2151394422310757,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 1454,
+     "len_true": 251,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:9",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.1067193675889328,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 1116,
+     "len_true": 253,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:10",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.09486166007905138,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 784,
+     "len_true": 253,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-1.txt:11",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.1067193675889328,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 562,
+     "len_true": 253,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:0",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.04247104247104247,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 353,
+     "len_true": 259,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:1",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.12062256809338522,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 518,
+     "len_true": 257,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.17898832684824903,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 511,
+     "len_true": 257,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:3",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08494208494208494,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 241,
+     "len_true": 259,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:4",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08108108108108109,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 980,
+     "len_true": 259,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:5",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.0958904109589041,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1241,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:6",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.2727272727272727,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 92,
+     "len_true": 121,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:7",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.144,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 110,
+     "len_true": 125,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.11952191235059761,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 424,
+     "len_true": 251,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:9",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.13043478260869565,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 563,
+     "len_true": 253,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:10",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.1593625498007968,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 531,
+     "len_true": 251,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:11",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.11155378486055777,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 519,
+     "len_true": 251,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:12",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.05928853754940711,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 149,
+     "len_true": 253,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:13",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.099601593625498,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 164,
+     "len_true": 251,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:14",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.07905138339920949,
+     "valid": true,
+     "physics_ok": false,
+     "len_pred": 151,
+     "len_true": 253,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:15",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.10358565737051793,
+     "valid": true,
+     "physics_ok": false,
+     "len_pred": 157,
+     "len_true": 251,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:16",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.05976095617529881,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 182,
+     "len_true": 251,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:17",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.13147410358565736,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 470,
+     "len_true": 251,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:18",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.14342629482071714,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 185,
+     "len_true": 251,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:19",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08300395256916997,
+     "valid": true,
+     "physics_ok": false,
+     "len_pred": 179,
+     "len_true": 253,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:20",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.09153318077803203,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1748,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:21",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.7301587301587301,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 150,
+     "len_true": 126,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:22",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.6440677966101694,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 107,
+     "len_true": 118,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:23",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08238446081714669,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1493,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:24",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.6440677966101694,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 112,
+     "len_true": 118,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:25",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.5793650793650794,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 117,
+     "len_true": 126,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:26",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.08352402745995423,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2083,
+     "len_true": 1748,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:27",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.6271186440677966,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 120,
+     "len_true": 118,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:28",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.42063492063492064,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 97,
+     "len_true": 126,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:29",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.05023442732752847,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 889,
+     "len_true": 1493,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:30",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.5,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 121,
+     "len_true": 126,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:31",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.6101694915254238,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 117,
+     "len_true": 118,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:32",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.046215673141326186,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 875,
+     "len_true": 1493,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:33",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.4126984126984127,
+     "valid": true,
+     "physics_ok": false,
+     "len_pred": 118,
+     "len_true": 126,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:34",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.6101694915254238,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 117,
+     "len_true": 118,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:35",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.06636155606407322,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1748,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:36",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.4126984126984127,
+     "valid": true,
+     "physics_ok": false,
+     "len_pred": 118,
+     "len_true": 126,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-2.txt:37",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.3983050847457627,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 116,
+     "len_true": 118,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-3.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.09266409266409266,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 204,
+     "len_true": 259,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-4.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.05019305019305019,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 147,
+     "len_true": 259,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-5.txt:2",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.10038610038610038,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 629,
+     "len_true": 259,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-6.txt:6",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.0638481449525453,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 2277,
+     "len_true": 1159,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-6.txt:7",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.2711864406779661,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 115,
+     "len_true": 118,
+     "truth_in_beam": false
+    },
+    {
+     "uid": "QCD-2-to-2-diag-TreeLevel-6.txt:8",
+     "exact": false,
+     "numeq": false,
+     "token_acc": 0.032520325203252036,
+     "valid": false,
+     "physics_ok": false,
+     "len_pred": 98,
+     "len_true": 123,
+     "truth_in_beam": false
+    }
+   ]
+  }
+ }
+}

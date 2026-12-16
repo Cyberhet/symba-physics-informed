@@ -1,0 +1,876 @@
+{
+ "QED|random|retrieval_raw|numeq": {
+  "rate": 0.2962962962962963,
+  "lo": 0.21837679573361612,
+  "hi": 0.3882096622569705,
+  "n": 108,
+  "runs": 3,
+  "std": 0.05782405554072591
+ },
+ "QED|random|retrieval_raw|exact": {
+  "rate": 0.2962962962962963,
+  "lo": 0.21837679573361612,
+  "hi": 0.3882096622569705,
+  "n": 108,
+  "runs": 3,
+  "std": 0.05782405554072591
+ },
+ "QED|flavor|retrieval_raw|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.019615852811660034,
+  "n": 192,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QED|flavor|retrieval_raw|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.019615852811660034,
+  "n": 192,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QED|groupfold|retrieval_raw|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.010558440816003448,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|retrieval_raw|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.010558440816003448,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|random|retrieval_physics|numeq": {
+  "rate": 0.6666666666666666,
+  "lo": 0.5733874039358369,
+  "hi": 0.7484964031627739,
+  "n": 108,
+  "runs": 3,
+  "std": 0.10015420209622192
+ },
+ "QED|random|retrieval_physics|exact": {
+  "rate": 0.6666666666666666,
+  "lo": 0.5733874039358369,
+  "hi": 0.7484964031627739,
+  "n": 108,
+  "runs": 3,
+  "std": 0.10015420209622192
+ },
+ "QED|flavor|retrieval_physics|numeq": {
+  "rate": 0.6510416666666666,
+  "lo": 0.5812564526919826,
+  "hi": 0.7149012584378285,
+  "n": 192,
+  "runs": 3,
+  "std": 0.1151736686848749
+ },
+ "QED|flavor|retrieval_physics|exact": {
+  "rate": 0.6510416666666666,
+  "lo": 0.5812564526919826,
+  "hi": 0.7149012584378285,
+  "n": 192,
+  "runs": 3,
+  "std": 0.1151736686848749
+ },
+ "QED|groupfold|retrieval_physics|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.010558440816003448,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|retrieval_physics|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.010558440816003448,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|random|control_shuffled|numeq": {
+  "rate": 0.09259259259259259,
+  "lo": 0.051072779285118,
+  "hi": 0.16210013669605533,
+  "n": 108,
+  "runs": 3,
+  "std": 0.0424312564347763
+ },
+ "QED|random|control_shuffled|exact": {
+  "rate": 0.09259259259259259,
+  "lo": 0.051072779285118,
+  "hi": 0.16210013669605533,
+  "n": 108,
+  "runs": 3,
+  "std": 0.0424312564347763
+ },
+ "QED|random|A0_vanilla|numeq": {
+  "rate": 0.46296296296296297,
+  "lo": 0.3718141084236022,
+  "hi": 0.5566561566655953,
+  "n": 108,
+  "runs": 3,
+  "std": 0.10516496936667175
+ },
+ "QED|random|A0_vanilla|exact": {
+  "rate": 0.46296296296296297,
+  "lo": 0.3718141084236022,
+  "hi": 0.5566561566655953,
+  "n": 108,
+  "runs": 3,
+  "std": 0.10516496936667175
+ },
+ "QED|flavor|A0_vanilla|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.019615852811660034,
+  "n": 192,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QED|flavor|A0_vanilla|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.019615852811660034,
+  "n": 192,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QED|groupfold|A0_vanilla|numeq": {
+  "rate": 0.11388888888888889,
+  "lo": 0.08506943981088158,
+  "hi": 0.1508618005970322,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|A0_vanilla|exact": {
+  "rate": 0.10833333333333334,
+  "lo": 0.08026596658069238,
+  "hi": 0.144671478725177,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|A1_canonical|numeq": {
+  "rate": 0.002777777777777778,
+  "lo": 0.0004905017720812479,
+  "hi": 0.015564836594944405,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|A1_canonical|exact": {
+  "rate": 0.002777777777777778,
+  "lo": 0.0004905017720812479,
+  "hi": 0.015564836594944405,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|flavor|A3_flavor|numeq": {
+  "rate": 0.7291666666666666,
+  "lo": 0.6622694592740844,
+  "hi": 0.7870732748539045,
+  "n": 192,
+  "runs": 3,
+  "std": 0.05022734771350497
+ },
+ "QED|flavor|A3_flavor|exact": {
+  "rate": 0.7291666666666666,
+  "lo": 0.6622694592740844,
+  "hi": 0.7870732748539045,
+  "n": 192,
+  "runs": 3,
+  "std": 0.05022734771350497
+ },
+ "QED|groupfold|A3_flavor|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.010558440816003448,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|A3_flavor|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.010558440816003448,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|random|A4_full|numeq": {
+  "rate": 0.5185185185185185,
+  "lo": 0.4252769806921216,
+  "hi": 0.6104878867632796,
+  "n": 108,
+  "runs": 3,
+  "std": 0.16743649370393632
+ },
+ "QED|random|A4_full|exact": {
+  "rate": 0.5185185185185185,
+  "lo": 0.4252769806921216,
+  "hi": 0.6104878867632796,
+  "n": 108,
+  "runs": 3,
+  "std": 0.16743649370393632
+ },
+ "QED|flavor|A4_full|numeq": {
+  "rate": 0.7083333333333334,
+  "lo": 0.6404557787278202,
+  "hi": 0.7680376159339881,
+  "n": 192,
+  "runs": 3,
+  "std": 0.09021097956087903
+ },
+ "QED|flavor|A4_full|exact": {
+  "rate": 0.7083333333333334,
+  "lo": 0.6404557787278202,
+  "hi": 0.7680376159339881,
+  "n": 192,
+  "runs": 3,
+  "std": 0.09021097956087903
+ },
+ "QED|groupfold|A4_full|numeq": {
+  "rate": 0.08333333333333333,
+  "lo": 0.05899417560928128,
+  "hi": 0.11647119173738826,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|A4_full|exact": {
+  "rate": 0.08333333333333333,
+  "lo": 0.05899417560928128,
+  "hi": 0.11647119173738826,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|random|A4_full|greedy|numeq": {
+  "rate": 0.5185185185185185,
+  "lo": 0.4252769806921216,
+  "hi": 0.6104878867632796,
+  "n": 108,
+  "runs": 3,
+  "std": 0.16743649370393632
+ },
+ "QED|random|A4_full|greedy|physics_ok": {
+  "rate": 0.9629629629629629,
+  "lo": 0.9086169931912852,
+  "hi": 0.9855046931937449,
+  "n": 108,
+  "runs": 3,
+  "std": 0.06415002990995845
+ },
+ "QED|random|A4_full|beam|numeq": {
+  "rate": 0.5555555555555556,
+  "lo": 0.4615344791712406,
+  "hi": 0.645760123194963,
+  "n": 108,
+  "runs": 3,
+  "std": 0.12108052620946315
+ },
+ "QED|random|A4_full|beam|physics_ok": {
+  "rate": 0.9722222222222222,
+  "lo": 0.9214952880548753,
+  "hi": 0.9905088320578553,
+  "n": 108,
+  "runs": 3,
+  "std": 0.048112522432468836
+ },
+ "QED|random|A4_full|beam+physics|numeq": {
+  "rate": 0.5740740740740741,
+  "lo": 0.4798501364705287,
+  "hi": 0.6632093333510761,
+  "n": 108,
+  "runs": 3,
+  "std": 0.11226255234242723
+ },
+ "QED|random|A4_full|beam+physics|physics_ok": {
+  "rate": 0.9907407407407407,
+  "lo": 0.9494053063000247,
+  "hi": 0.9983636812681069,
+  "n": 108,
+  "runs": 3,
+  "std": 0.016037507477489613
+ },
+ "QED|flavor|A4_full|greedy|numeq": {
+  "rate": 0.7083333333333334,
+  "lo": 0.6404557787278202,
+  "hi": 0.7680376159339881,
+  "n": 192,
+  "runs": 3,
+  "std": 0.09021097956087903
+ },
+ "QED|flavor|A4_full|greedy|physics_ok": {
+  "rate": 0.9895833333333334,
+  "lo": 0.9628207069011787,
+  "hi": 0.9971387705540709,
+  "n": 192,
+  "runs": 3,
+  "std": 0.018042195912175808
+ },
+ "QED|flavor|A4_full|beam|numeq": {
+  "rate": 0.734375,
+  "lo": 0.6677487596039902,
+  "hi": 0.7918063093905441,
+  "n": 192,
+  "runs": 3,
+  "std": 0.11796616305110547
+ },
+ "QED|flavor|A4_full|beam|physics_ok": {
+  "rate": 1.0,
+  "lo": 0.9803841471883398,
+  "hi": 0.9999999999999999,
+  "n": 192,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QED|flavor|A4_full|beam+physics|numeq": {
+  "rate": 0.734375,
+  "lo": 0.6677487596039902,
+  "hi": 0.7918063093905441,
+  "n": 192,
+  "runs": 3,
+  "std": 0.11796616305110547
+ },
+ "QED|flavor|A4_full|beam+physics|physics_ok": {
+  "rate": 1.0,
+  "lo": 0.9803841471883398,
+  "hi": 0.9999999999999999,
+  "n": 192,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QED|groupfold|A4_full|greedy|numeq": {
+  "rate": 0.08333333333333333,
+  "lo": 0.05899417560928128,
+  "hi": 0.11647119173738826,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|A4_full|greedy|physics_ok": {
+  "rate": 0.9916666666666667,
+  "lo": 0.975788867588452,
+  "hi": 0.9971619989424781,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|A4_full|beam|numeq": {
+  "rate": 0.08333333333333333,
+  "lo": 0.05899417560928128,
+  "hi": 0.11647119173738826,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|A4_full|beam|physics_ok": {
+  "rate": 0.9,
+  "lo": 0.8646623732240906,
+  "hi": 0.9268908741231068,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|A4_full|beam+physics|numeq": {
+  "rate": 0.08333333333333333,
+  "lo": 0.05899417560928128,
+  "hi": 0.11647119173738826,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|groupfold|A4_full|beam+physics|physics_ok": {
+  "rate": 1.0,
+  "lo": 0.9894415591839967,
+  "hi": 1.0,
+  "n": 360,
+  "runs": 5,
+  "std": null
+ },
+ "QED|leakage": {
+  "random": 1.0,
+  "flavor": 1.0,
+  "groupfold": 0.0
+ },
+ "QCD|random|retrieval_raw|numeq": {
+  "rate": 0.2916666666666667,
+  "lo": 0.19937911717246715,
+  "hi": 0.4050596077489481,
+  "n": 72,
+  "runs": 3,
+  "std": 0.11023963796102462
+ },
+ "QCD|random|retrieval_raw|exact": {
+  "rate": 0.2222222222222222,
+  "lo": 0.1416732392052012,
+  "hi": 0.3309117273566856,
+  "n": 72,
+  "runs": 3,
+  "std": 0.06364688465216446
+ },
+ "QCD|flavor|retrieval_raw|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.023164272414159054,
+  "n": 162,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|flavor|retrieval_raw|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.023164272414159054,
+  "n": 162,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|groupfold|retrieval_raw|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|retrieval_raw|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|random|retrieval_physics|numeq": {
+  "rate": 0.9583333333333334,
+  "lo": 0.8845053539454768,
+  "hi": 0.98572945122741,
+  "n": 72,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|random|retrieval_physics|exact": {
+  "rate": 0.9583333333333334,
+  "lo": 0.8845053539454768,
+  "hi": 0.98572945122741,
+  "n": 72,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|flavor|retrieval_physics|numeq": {
+  "rate": 0.9444444444444444,
+  "lo": 0.8977981302848971,
+  "hi": 0.9705002942358504,
+  "n": 162,
+  "runs": 3,
+  "std": 0.0489953946493443
+ },
+ "QCD|flavor|retrieval_physics|exact": {
+  "rate": 0.9444444444444444,
+  "lo": 0.8977981302848971,
+  "hi": 0.9705002942358504,
+  "n": 162,
+  "runs": 3,
+  "std": 0.0489953946493443
+ },
+ "QCD|groupfold|retrieval_physics|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|retrieval_physics|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|random|control_shuffled|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.05065293981139638,
+  "n": 72,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|random|control_shuffled|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.05065293981139638,
+  "n": 72,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|random|A0_vanilla|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.05065293981139638,
+  "n": 72,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|random|A0_vanilla|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.05065293981139638,
+  "n": 72,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|flavor|A0_vanilla|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.023164272414159054,
+  "n": 162,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|flavor|A0_vanilla|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.023164272414159054,
+  "n": 162,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|groupfold|A0_vanilla|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|A0_vanilla|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|A1_canonical|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|A1_canonical|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|flavor|A3_flavor|numeq": {
+  "rate": 0.037037037037037035,
+  "lo": 0.017082758173970532,
+  "hi": 0.07843971628358415,
+  "n": 162,
+  "runs": 3,
+  "std": 0.06415002990995841
+ },
+ "QCD|flavor|A3_flavor|exact": {
+  "rate": 0.037037037037037035,
+  "lo": 0.017082758173970532,
+  "hi": 0.07843971628358415,
+  "n": 162,
+  "runs": 3,
+  "std": 0.06415002990995841
+ },
+ "QCD|groupfold|A3_flavor|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|A3_flavor|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|random|A4_full|numeq": {
+  "rate": 0.1527777777777778,
+  "lo": 0.08750619034775439,
+  "hi": 0.25322501785460416,
+  "n": 72,
+  "runs": 3,
+  "std": 0.16839382851364082
+ },
+ "QCD|random|A4_full|exact": {
+  "rate": 0.1527777777777778,
+  "lo": 0.08750619034775439,
+  "hi": 0.25322501785460416,
+  "n": 72,
+  "runs": 3,
+  "std": 0.16839382851364082
+ },
+ "QCD|flavor|A4_full|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.023164272414159054,
+  "n": 162,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|flavor|A4_full|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.023164272414159054,
+  "n": 162,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|groupfold|A4_full|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|A4_full|exact": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|random|A4_full|greedy|numeq": {
+  "rate": 0.1527777777777778,
+  "lo": 0.08750619034775439,
+  "hi": 0.25322501785460416,
+  "n": 72,
+  "runs": 3,
+  "std": 0.16839382851364082
+ },
+ "QCD|random|A4_full|greedy|physics_ok": {
+  "rate": 0.5416666666666666,
+  "lo": 0.42739664196707616,
+  "hi": 0.6517156130486407,
+  "n": 72,
+  "runs": 3,
+  "std": 0.19094065395649334
+ },
+ "QCD|random|A4_full|beam|numeq": {
+  "rate": 0.06944444444444445,
+  "lo": 0.03002493884382272,
+  "hi": 0.15248175932710195,
+  "n": 72,
+  "runs": 3,
+  "std": 0.12028130608117205
+ },
+ "QCD|random|A4_full|beam|physics_ok": {
+  "rate": 0.5972222222222222,
+  "lo": 0.4818046137128726,
+  "hi": 0.702790647990467,
+  "n": 72,
+  "runs": 3,
+  "std": 0.22948210613692094
+ },
+ "QCD|random|A4_full|beam+physics|numeq": {
+  "rate": 0.06944444444444445,
+  "lo": 0.03002493884382272,
+  "hi": 0.15248175932710195,
+  "n": 72,
+  "runs": 3,
+  "std": 0.12028130608117205
+ },
+ "QCD|random|A4_full|beam+physics|physics_ok": {
+  "rate": 0.8055555555555556,
+  "lo": 0.6996702472161007,
+  "hi": 0.8804862895658236,
+  "n": 72,
+  "runs": 3,
+  "std": 0.13393959390267993
+ },
+ "QCD|flavor|A4_full|greedy|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.023164272414159054,
+  "n": 162,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|flavor|A4_full|greedy|physics_ok": {
+  "rate": 0.2777777777777778,
+  "lo": 0.21456128510028577,
+  "hi": 0.3512895026393406,
+  "n": 162,
+  "runs": 3,
+  "std": 0.24914118605692057
+ },
+ "QCD|flavor|A4_full|beam|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.023164272414159054,
+  "n": 162,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|flavor|A4_full|beam|physics_ok": {
+  "rate": 0.5679012345679012,
+  "lo": 0.49091786595301856,
+  "hi": 0.6417388377932066,
+  "n": 162,
+  "runs": 3,
+  "std": 0.25210589946496464
+ },
+ "QCD|flavor|A4_full|beam+physics|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.023164272414159054,
+  "n": 162,
+  "runs": 3,
+  "std": 0.0
+ },
+ "QCD|flavor|A4_full|beam+physics|physics_ok": {
+  "rate": 0.8209876543209876,
+  "lo": 0.7547332684207776,
+  "hi": 0.8723711492886511,
+  "n": 162,
+  "runs": 3,
+  "std": 0.053458358258298665
+ },
+ "QCD|groupfold|A4_full|greedy|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|A4_full|greedy|physics_ok": {
+  "rate": 0.3333333333333333,
+  "lo": 0.27605396323385184,
+  "hi": 0.39599667887417295,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|A4_full|beam|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|A4_full|beam|physics_ok": {
+  "rate": 0.1581196581196581,
+  "lo": 0.11694476585238366,
+  "hi": 0.21033860257433395,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|A4_full|beam+physics|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|A4_full|beam+physics|physics_ok": {
+  "rate": 0.36324786324786323,
+  "lo": 0.304294586755927,
+  "hi": 0.42661876061476,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|leakage": {
+  "random": 1.0,
+  "flavor": 1.0,
+  "groupfold": 0.0
+ },
+ "QCD|flavor|A3_flavor|long400|greedy|numeq": {
+  "rate": 0.9197530864197531,
+  "lo": 0.8675535175700917,
+  "hi": 0.9525061055883921,
+  "n": 162,
+  "runs": 3,
+  "std": 0.04660391626710338
+ },
+ "QCD|flavor|A3_flavor|long400|beam+physics|numeq": {
+  "rate": 0.9629629629629629,
+  "lo": 0.9215602837164159,
+  "hi": 0.9829172418260295,
+  "n": 162,
+  "runs": 3,
+  "std": 0.018518518518518545
+ },
+ "QCD|random|A4_full|long400|greedy|numeq": {
+  "rate": 0.8472222222222222,
+  "lo": 0.7467749821453958,
+  "hi": 0.9124938096522456,
+  "n": 72,
+  "runs": 3,
+  "std": 0.10485881160098265
+ },
+ "QCD|random|A4_full|long400|beam+physics|numeq": {
+  "rate": 0.8333333333333334,
+  "lo": 0.730890790978952,
+  "hi": 0.9020072491467838,
+  "n": 72,
+  "runs": 3,
+  "std": 0.08333333333333331
+ },
+ "QCD|flavor|A4_full|long400|greedy|numeq": {
+  "rate": 0.8641975308641975,
+  "lo": 0.8029432176888085,
+  "hi": 0.9085791024045817,
+  "n": 162,
+  "runs": 3,
+  "std": 0.02828750428985082
+ },
+ "QCD|flavor|A4_full|long400|beam+physics|numeq": {
+  "rate": 0.8641975308641975,
+  "lo": 0.8029432176888085,
+  "hi": 0.9085791024045817,
+  "n": 162,
+  "runs": 3,
+  "std": 0.02828750428985082
+ },
+ "QCD|groupfold|A4_full|long400|greedy|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ },
+ "QCD|groupfold|A4_full|long400|beam+physics|numeq": {
+  "rate": 0.0,
+  "lo": 0.0,
+  "hi": 0.01615192632407451,
+  "n": 234,
+  "runs": 5,
+  "std": null
+ }
+}
