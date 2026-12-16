@@ -7,6 +7,10 @@ Ablation ladder (each row adds one physics idea to the one above):
     A2 +index classes   indices renamed by type (LOR/SPI/COL/FLD), not by letter
     A3 +flavor          flavor abstraction
     A4 +relabel (full)  momentum-label permutation augmentation
+    A5 +charge          charge factor divided out exactly (QED only, see charge.py)
+    A6 final            A5 without relabel augmentation, plus the external particles (in -> out)
+                        in front of the amplitude, plus rare formula types drawn more often.
+                        On QCD the same without the charge factor.
 
 Physics-verified decoding is evaluated on every run as a decoding option
 (greedy vs beam vs beam+physics), so it needs no extra training.
@@ -32,6 +36,9 @@ LADDER = {
     "A2_index_classes": dict(prep=PrepConfig("class", False, "prefix"), augment=False, grammar=True),
     "A3_flavor": dict(prep=PrepConfig("class", True, "prefix"), augment=False, grammar=True),
     "A4_full": dict(prep=PrepConfig("class", True, "prefix"), augment=True, grammar=True),
+    "A5_charge": dict(prep=PrepConfig("class", True, "prefix", charge=True), augment=True, grammar=True),
+    "A6_final": dict(prep=PrepConfig("class", True, "prefix", process=True, charge=True), augment=False, grammar=True,
+                     balance=True),
 }
 
 
@@ -70,6 +77,29 @@ def grid(theory: str, seeds=(0, 1, 2), model: ModelConfig | None = None,
     for fold in range(N_FOLDS):
         for name in ("A0_vanilla", "A1_canonical", "A3_flavor", "A4_full"):
             runs.append(_run(name, theory, f"groupfold:{fold}/{N_FOLDS}", 0, model, train, **L[name]))
+    return runs
+
+
+def final_grid(theory: str, seeds=(42, 0, 1, 2), model: ModelConfig | None = None,
+               train: TrainConfig | None = None) -> list[ExperimentConfig]:
+    """The final comparison: vanilla vs physics models, same size and same budget.
+
+    Seed 42 of the random split has the same test rows as random.seed(42) +
+    random.shuffle over the rows in file order, 80/10/10.
+    """
+    model = model or ModelConfig()
+    train = train or default_train(theory)
+    ladder = LADDER | {"A6_final": LADDER["A6_final"] | {"prep": replace(LADDER["A6_final"]["prep"], charge=theory == "QED")}}
+    best = ("A4_full", "A5_charge", "A6_final") if theory == "QED" else ("A4_full", "A6_final")
+    runs = [_run(n, theory, "random", s, model, train, **ladder[n]) for s in seeds for n in ("A0_vanilla", *best)]
+    for fold in range(N_FOLDS):
+        runs += [_run(n, theory, f"groupfold:{fold}/{N_FOLDS}", 0, model, train, **ladder[n])
+                 for n in ("A0_vanilla", *best)]
+    if theory == "QED":
+        for s in (0, 1, 2):
+            runs += [_run(n, theory, f"flavor:{HELD_OUT_FLAVOR[theory][s]}", s, model, train, **ladder[n]) for n in best]
+        for fold in range(N_FOLDS):
+            runs += [_run(n, theory, f"structfold:{fold}/{N_FOLDS}", 0, model, train, **ladder[n]) for n in best]
     return runs
 
 

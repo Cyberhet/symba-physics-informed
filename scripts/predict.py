@@ -18,14 +18,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import sympy as sp  # noqa: E402
 import torch  # noqa: E402
 
-from symba import flavor  # noqa: E402
+from symba import charge, flavor  # noqa: E402
 from symba.data import FIELD_SEP, parse_legs  # noqa: E402
 from symba.decode import PrefixGrammar, beam_search, physics_rerank, tokens_to_expr  # noqa: E402
 from symba.expr import to_sympy  # noqa: E402
 from symba.indices import normalize_indices  # noqa: E402
 from symba.physics import coupling_order, numerically_equal, physics_checks  # noqa: E402
+from symba.prepare import process_tokens  # noqa: E402
 from symba.tokenizer import tokenize_amplitude  # noqa: E402
 from symba.train import load_checkpoint  # noqa: E402
 
@@ -36,7 +38,13 @@ def encode_amplitude(interaction: str, amplitude: str, prep: dict):
     mapping = flavor.build_mapping(legs, amp) if prep["flavor_abstraction"] else {}
     if mapping:
         amp = flavor.abstract(amp, mapping)
-    return tokenize_amplitude(amp), legs, mapping
+    c2 = sp.Integer(1)
+    if prep.get("charge"):
+        c2, amp = charge.split_prefactor(amp)
+    src = tokenize_amplitude(amp)
+    if prep.get("process"):
+        src = process_tokens(legs, mapping) + src
+    return src, legs, mapping, c2
 
 
 def predict(ckpt: str, interaction: str, amplitude: str, beam: int = 5, max_len: int = 400, device: str = "cpu"):
@@ -44,7 +52,7 @@ def predict(ckpt: str, interaction: str, amplitude: str, beam: int = 5, max_len:
     prep = cfg["prep"]
     if prep["target"] != "prefix":
         raise SystemExit("predict.py supports prefix-target checkpoints only")
-    src_tokens, legs, mapping = encode_amplitude(interaction, amplitude, prep)
+    src_tokens, legs, mapping, c2 = encode_amplitude(interaction, amplitude, prep)
     unknown = [t for t in src_tokens if t not in sv.stoi]
     src = torch.tensor([sv.encode(src_tokens)], device=device)
     grammar = PrefixGrammar(tv) if cfg["grammar"] else None
@@ -53,6 +61,8 @@ def predict(ckpt: str, interaction: str, amplitude: str, beam: int = 5, max_len:
     amp_coupling = coupling_order(amplitude)
     choice, n_failed = physics_rerank(cands, "prefix", mapping, legs, amp_coupling)
     expr = tokens_to_expr(choice.tokens, "prefix", mapping)
+    if expr is not None:
+        expr = c2 * expr
     return {"expr": expr, "legs": legs, "physics_failed": n_failed, "unknown_tokens": unknown,
             "checks": physics_checks(expr, legs, amp_coupling) if expr is not None else None}
 

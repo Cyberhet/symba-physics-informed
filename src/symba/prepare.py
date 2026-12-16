@@ -9,7 +9,9 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass, field
 
-from . import augment, expr, flavor
+import sympy as sp
+
+from . import augment, charge, expr, flavor
 from .data import Record
 from .indices import normalize_indices
 from .physics import coupling_order
@@ -21,6 +23,8 @@ class PrepConfig:
     index_mode: str = "class"      # none | renumber | class
     flavor_abstraction: bool = True
     target: str = "prefix"         # prefix (SymPy canonical) | raw (MARTY infix)
+    process: bool = False          # start the input with the external particles (in and out)
+    charge: bool = False           # cut the charge factor off the input (QED only, see charge.py)
 
 
 @dataclass
@@ -34,6 +38,7 @@ class Example:
     amp_coupling: dict[str, int] = field(default_factory=dict)
     truth_text: str = ""        # raw MARTY target (for numerical checks)
     group: str = ""             # leakage-proof group key
+    scale: str = "1"            # c^2: multiply the decoded expression by this
     perm: tuple[int, int, int, int] = (1, 2, 3, 4)
     variants: list["Example"] = field(default_factory=list)  # relabeled copies (training only)
 
@@ -51,8 +56,16 @@ def group_key(rec: Record) -> str:
     return min(keys)
 
 
+def process_tokens(legs, mapping: dict[str, str]) -> list[str]:
+    """``A A -> F0 F0`` as tokens. It is part of the input file (the interaction
+    field), and it separates a process from its time reverse explicitly."""
+    a, b, c, d = (mapping.get(leg, leg) for leg in legs)
+    return ["<in>", a, b, "<out>", c, d, "<amp>"]
+
+
 def make_example(rec: Record, cfg: PrepConfig, perm=(1, 2, 3, 4), group: str = "") -> Example:
     amp, sq, legs = rec.amplitude, rec.squared, rec.legs
+    uid = rec.uid if perm == (1, 2, 3, 4) else f"{rec.uid}#perm{''.join(map(str, perm))}"
     if perm != (1, 2, 3, 4):
         amp, sq = augment.relabel(amp, perm), augment.relabel(sq, perm)
         legs = augment.relabel_legs(legs, perm)
@@ -63,13 +76,38 @@ def make_example(rec: Record, cfg: PrepConfig, perm=(1, 2, 3, 4), group: str = "
         mapping = flavor.build_mapping(legs, amp, sq)
         amp = flavor.abstract(amp, mapping)
         sq_model = flavor.abstract(sq, mapping)
+    c2 = sp.Integer(1)
+    if cfg.charge:
+        if rec.theory != "QED" or cfg.target != "prefix":
+            raise ValueError("charge factoring needs QED and the prefix target")
+        c2, amp = charge.split_prefactor(amp)
+        tgt = charge.target_tokens(sq_model, c2)
+    else:
+        tgt = expr.target_tokens(sq_model) if cfg.target == "prefix" else expr.raw_target_tokens(sq_model)
     src = tokenize_amplitude(amp)
-    tgt = expr.target_tokens(sq_model) if cfg.target == "prefix" else expr.raw_target_tokens(sq_model)
+    if cfg.process:
+        src = process_tokens(legs, mapping) + src
     return Example(
-        uid=rec.uid if perm == (1, 2, 3, 4) else f"{rec.uid}#perm{''.join(map(str, perm))}",
+        uid=uid,
         theory=rec.theory, src=src, tgt=tgt, legs=legs, mapping=mapping,
         amp_coupling=coupling_order(rec.amplitude), truth_text=sq, group=group, perm=perm,
+        scale=str(c2),
     )
+
+
+def structure_key(rec: Record) -> str:
+    """Like group_key, but also blind to the charge factor (QED): rows with the
+    same key have the same kinematics. Splitting on it is the hardest regime."""
+    if rec.theory != "QED":
+        return group_key(rec)
+    c2, _ = charge.split_prefactor(rec.amplitude)
+    keys = []
+    for perm in augment.IN_OUT_PERMS:
+        legs = augment.relabel_legs(rec.legs, perm)
+        sq = augment.relabel(rec.squared, perm)
+        canon = expr.canonical_from_text(flavor.abstract(sq, flavor.build_mapping(legs, sq)))
+        keys.append(str(expr.canonical(canon / c2)))
+    return min(keys)
 
 
 # ----------------------------------------------------------------- splits ----

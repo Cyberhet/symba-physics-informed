@@ -86,8 +86,9 @@ def greedy(model, src: torch.Tensor, tgt_vocab: Vocab, max_len: int, grammar: Pr
     ys = torch.full((b, 1), tgt_vocab.bos, dtype=torch.long, device=src.device)
     states = [PrefixGrammar.initial()] * b
     done = torch.zeros(b, dtype=torch.bool, device=src.device)
-    for _ in range(max_len):
-        logits = model.decode(ys, memory, src_mask)[:, -1]
+    cache = [None] * model.cfg.n_dec
+    for t in range(max_len):
+        logits = model.step(ys[:, -1], t, cache, memory, src_mask)
         if grammar is not None:
             masks = torch.stack([grammar.allowed(s) for s in states]).to(logits.device)
             logits = logits.masked_fill(~masks, float("-inf"))
@@ -110,11 +111,15 @@ def beam_search(model, src: torch.Tensor, tgt_vocab: Vocab, max_len: int, beam: 
     memory, src_mask = model.encode(src)
     beams = [([tgt_vocab.bos], 0.0, PrefixGrammar.initial())]
     finished: list[Candidate] = []
-    for _ in range(max_len):
+    cache, parents = [None] * model.cfg.n_dec, [0]
+    for t in range(max_len):
         if not beams:
             break
-        ys = torch.tensor([b[0] for b in beams], dtype=torch.long, device=src.device)
-        logits = model.decode(ys, memory.expand(len(beams), -1, -1), src_mask.expand(len(beams), -1))[:, -1]
+        last = torch.tensor([b[0][-1] for b in beams], dtype=torch.long, device=src.device)
+        if t > 0:
+            cache = [c[parents] for c in cache]
+        mem, mask = memory.expand(len(beams), -1, -1), src_mask.expand(len(beams), -1)
+        logits = model.step(last, t, cache, mem, mask)
         if grammar is not None:
             masks = torch.stack([grammar.allowed(b[2]) for b in beams]).to(logits.device)
             logits = logits.masked_fill(~masks, float("-inf"))
@@ -125,15 +130,16 @@ def beam_search(model, src: torch.Tensor, tgt_vocab: Vocab, max_len: int, beam: 
             for lp_tok, tok in zip(top_lp[bi].tolist(), top_ix[bi].tolist()):
                 if lp_tok == float("-inf"):
                     continue
-                pool.append((seq + [tok], lp + lp_tok, st, tok))
+                pool.append((seq + [tok], lp + lp_tok, st, tok, bi))
         pool.sort(key=lambda x: x[1], reverse=True)
-        beams = []
-        for seq, lp, st, tok in pool:
+        beams, parents = [], []
+        for seq, lp, st, tok, bi in pool:
             if tok == tgt_vocab.eos:
                 finished.append(Candidate(tgt_vocab.decode(seq[1:]), lp))
             else:
                 new_state = grammar.step(st, tok) if grammar is not None else st
                 beams.append((seq, lp, new_state))
+                parents.append(bi)
             if len(beams) >= beam:
                 break
         # Stop only when no live hypothesis can still beat the worst kept finished one.

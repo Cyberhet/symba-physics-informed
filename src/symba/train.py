@@ -9,12 +9,15 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import random
 import time
+from collections import Counter
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
+import sympy as sp
 import torch
 from torch import nn
 
@@ -25,7 +28,8 @@ from .evaluate import summarize
 from .expr import to_sympy
 from .model import ModelConfig, Seq2SeqTransformer
 from .physics import numerically_equal, physics_checks
-from .prepare import Example, PrepConfig, group_key, grouped_split, leakage, make_example, random_split
+from .prepare import (Example, PrepConfig, group_key, grouped_split, leakage, make_example, random_split,
+                      structure_key)
 from .tokenizer import Vocab
 
 
@@ -54,6 +58,7 @@ class ExperimentConfig:
     augment: bool = True
     grammar: bool = True
     shuffle_labels: bool = False    # control experiment
+    balance: bool = False           # draw rare formula types more often (training rows only)
     model: ModelConfig = field(default_factory=ModelConfig)
     train: TrainConfig = field(default_factory=TrainConfig)
 
@@ -74,8 +79,10 @@ def split_records(records: list[Record], split: str, seed: int):
                     whether the model handles a flavor it never saw
     groupfold:i/K   fold i of K over problem groups: every test row is a
                     problem (up to flavor and label swaps) never seen in training
+    structfold:i/K  the same over kinematic structures: the test rows are still
+                    new after the charge factor is divided out (hardest)
     """
-    groups = [group_key(r) for r in records]
+    groups = [(structure_key if split.startswith("structfold:") else group_key)(r) for r in records]
     if split == "random":
         tr, va, te = random_split(len(records), seed)
     elif split == "grouped":
@@ -88,7 +95,7 @@ def split_records(records: list[Record], split: str, seed: int):
         rng.shuffle(rest)
         n_val = max(1, round(0.1 * len(records)))
         va, tr = sorted(rest[:n_val]), sorted(rest[n_val:])
-    elif split.startswith("groupfold:"):
+    elif split.startswith(("groupfold:", "structfold:")):
         i, k = (int(x) for x in split.split(":", 1)[1].split("/"))
         keys = sorted(set(groups))
         random.Random(1234).shuffle(keys)  # fixed fold assignment for every seed and model
@@ -142,6 +149,15 @@ def draw_variants(examples: list[Example], rng: random.Random) -> list[Example]:
     return [rng.choice(ex.variants) if ex.variants else ex for ex in examples]
 
 
+def balance_weights(examples: list[Example]) -> list[float]:
+    """Weight 1/sqrt(n) for a row whose formula type has n training rows. Two rows
+    have the same type if their targets agree up to relabeling. Uses training
+    targets only; the number of rows drawn per epoch does not change."""
+    kind = [min(tuple(v.tgt) for v in (ex.variants or [ex])) for ex in examples]
+    count = Counter(kind)
+    return [count[k] ** -0.5 for k in kind]
+
+
 def batches(examples: list[Example], sv: Vocab, tv: Vocab, bs: int, shuffle: bool, rng: random.Random):
     order = sorted(range(len(examples)), key=lambda i: len(examples[i].src))
     chunks = [order[i:i + bs] for i in range(0, len(order), bs)]
@@ -159,8 +175,57 @@ def batches(examples: list[Example], sv: Vocab, tv: Vocab, bs: int, shuffle: boo
 
 # -------------------------------------------------------------- training ----
 
-def train_model(train, val, sv, tv, cfg: ExperimentConfig, log=print, device: str = "cpu"):
+SAVE_EVERY = 5  # epochs between progress saves
+
+
+def _rng_state(rng: random.Random) -> dict:
+    st = {"draws": rng.getstate(), "torch": torch.get_rng_state()}
+    if torch.backends.mps.is_available():
+        st["mps"] = torch.mps.get_rng_state()
+    if torch.cuda.is_available():
+        st["cuda"] = torch.cuda.get_rng_state_all()
+    return st
+
+
+def _set_rng_state(rng: random.Random, st: dict) -> None:
+    rng.setstate(st["draws"])
+    torch.set_rng_state(st["torch"])
+    if "mps" in st and torch.backends.mps.is_available():
+        torch.mps.set_rng_state(st["mps"])
+    if "cuda" in st and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(st["cuda"])
+
+
+def _config_key(cfg: ExperimentConfig, sv: Vocab, tv: Vocab) -> str:
+    d = asdict(cfg)  # options added later are left out while off, so older progress files still match
+    if not d["balance"]:
+        del d["balance"]
+    if not d["prep"]["process"]:
+        del d["prep"]["process"]
+    return json.dumps([d, sv.itos, tv.itos], sort_keys=True, default=str)
+
+
+def _load_progress(path: Path, key: str, log):
+    """Saved progress of an interrupted run, or None if there is none we can use."""
+    if not path.exists():
+        return None
+    try:
+        st = torch.load(path, map_location="cpu", weights_only=False)
+    except Exception as e:  # damaged file: start this run again rather than crash
+        log(f"  cannot read {path.name} ({type(e).__name__}), starting this run from epoch 0")
+        return None
+    if st.get("key") != key:
+        log(f"  {path.name} belongs to different settings, starting this run from epoch 0")
+        return None
+    return st
+
+
+def train_model(train, val, sv, tv, cfg: ExperimentConfig, log=print, device: str = "cpu",
+                progress: str | Path | None = None):
+    """Train one model. With ``progress`` set, the full training state is saved
+    there every SAVE_EVERY epochs and a later call continues from it."""
     tc = cfg.train
+    progress = Path(progress) if progress else None
     model = Seq2SeqTransformer(len(sv), len(tv), sv.pad, tv.pad, cfg.model).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=tc.lr, weight_decay=tc.weight_decay)
     steps_per_epoch = math.ceil(len(train) / tc.batch_size)
@@ -175,10 +240,37 @@ def train_model(train, val, sv, tv, cfg: ExperimentConfig, log=print, device: st
     best_state = None
     stale = 0
     history = []
-    for epoch in range(1, tc.epochs + 1):
+    first, stopped = 1, False
+    key = _config_key(cfg, sv, tv)
+    st = _load_progress(progress, key, log) if progress else None
+    if st is not None:
+        model.load_state_dict(st["model"])
+        opt.load_state_dict(st["opt"])
+        sched.load_state_dict(st["sched"])
+        best, best_state, stale = tuple(st["best"]), st["best_state"], st["stale"]
+        history, first, stopped = st["history"], st["epoch"] + 1, st["stopped"]
+        _set_rng_state(rng, st["rng"])
+        log(f"  RESUMED: {st['epoch']} of {tc.epochs} epochs already done")
+
+    def save_progress(epoch: int, stopped: bool) -> None:
+        if progress is None:
+            return
+        progress.parent.mkdir(parents=True, exist_ok=True)
+        tmp = progress.with_suffix(".tmp")
+        torch.save({"key": key, "epoch": epoch, "stopped": stopped, "model": model.state_dict(),
+                    "opt": opt.state_dict(), "sched": sched.state_dict(), "best": best,
+                    "best_state": best_state, "stale": stale, "history": history,
+                    "rng": _rng_state(rng)}, tmp)
+        os.replace(tmp, progress)  # a kill during the save never damages the last good file
+
+    weights = balance_weights(train) if cfg.balance else None
+    for epoch in range(first, tc.epochs + 1):
+        if stopped:
+            break
         model.train()
         tot, n = 0.0, 0
-        for _, src, tgt in batches(draw_variants(train, rng), sv, tv, tc.batch_size, True, rng):
+        rows = rng.choices(train, weights, k=len(train)) if weights else train
+        for _, src, tgt in batches(draw_variants(rows, rng), sv, tv, tc.batch_size, True, rng):
             src, tgt = src.to(device), tgt.to(device)
             logits = model(src, tgt[:, :-1])
             loss = loss_fn(logits.reshape(-1, logits.size(-1)), tgt[:, 1:].reshape(-1))
@@ -203,7 +295,9 @@ def train_model(train, val, sv, tv, cfg: ExperimentConfig, log=print, device: st
                 stale += 1
                 if stale >= tc.patience:
                     log(f"  early stop at epoch {epoch}")
-                    break
+                    stopped = True
+        if stopped or epoch % SAVE_EVERY == 0 or epoch == tc.epochs:
+            save_progress(epoch, stopped)
     if best_state is not None:
         model.load_state_dict(best_state)
     return model, history
@@ -235,6 +329,8 @@ def predict_greedy(model, data, sv, tv, max_len, grammar):
 def score_prediction(tokens, ex: Example, target_mode: str) -> dict:
     exact = tokens == ex.tgt
     pred_expr = tokens_to_expr(tokens, target_mode, ex.mapping)
+    if pred_expr is not None and ex.scale != "1":
+        pred_expr = sp.Rational(ex.scale) * pred_expr
     truth = to_sympy(ex.truth_text)
     num_eq = bool(exact) or (pred_expr is not None and numerically_equal(pred_expr, truth, ex.legs))
     checks = physics_checks(pred_expr, ex.legs, ex.amp_coupling) if pred_expr is not None else None
@@ -284,7 +380,10 @@ def run_experiment(records: list[Record], cfg: ExperimentConfig, out_dir: str | 
         f"test={len(test)} leak={info['test_leakage']:.2f} src_vocab={len(sv)} tgt_vocab={len(tv)}")
     # decoding budget: a little above the longest training target
     cfg = replace(cfg, train=replace(cfg.train, max_tgt_len=int(1.3 * max(len(e.tgt) for e in all_train)) + 5))
-    model, history = train_model(train, val, sv, tv, cfg, log, device)
+    from .experiments import run_filename
+    out = Path(out_dir) / run_filename(cfg)
+    progress = out.parent / "in_progress" / out.with_suffix(".pt").name
+    model, history = train_model(train, val, sv, tv, cfg, log, device, progress)
     test_res = evaluate_split(model, test, sv, tv, cfg)
     result = {
         "config": json.loads(json.dumps(asdict(cfg), default=str)),
@@ -294,12 +393,14 @@ def run_experiment(records: list[Record], cfg: ExperimentConfig, out_dir: str | 
         "history": history,
         "test": test_res,
     }
-    from .experiments import run_filename
-    out = Path(out_dir) / run_filename(cfg)
+    # The result file marks a run as finished, so it is written last and in one step.
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, indent=1))
     if save_model:
         save_checkpoint(model, sv, tv, cfg, out.parent / "checkpoints" / out.with_suffix(".pt").name)
+    tmp = out.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(result, indent=1))
+    os.replace(tmp, out)
+    progress.unlink(missing_ok=True)
     s = test_res["beam+physics"]["summary"]
     log(f"[{cfg.name}] test exact {s['exact']:.3f}  numeq {s['numeq']:.3f}  physics_ok {s['physics_ok']:.3f}  "
         f"({time.time() - t0:.0f}s)")

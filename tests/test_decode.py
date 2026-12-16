@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import torch
 
 from symba.decode import PrefixGrammar, tokens_to_expr
@@ -58,9 +60,14 @@ class _ScriptedModel(torch.nn.Module):
     def __init__(self, v):
         super().__init__()
         self.v = v
+        self.cfg = SimpleNamespace(n_dec=1)
 
     def encode(self, src):
         return torch.zeros(1, 1, 1), torch.zeros(1, 1, dtype=torch.bool)
+
+    def step(self, last, t, cache, memory, src_mask):
+        cache[0] = last.unsqueeze(1) if cache[0] is None else torch.cat([cache[0], last.unsqueeze(1)], 1)
+        return self.decode(cache[0], memory, src_mask)[:, -1]
 
     def decode(self, ys, memory, src_mask):
         rows = []

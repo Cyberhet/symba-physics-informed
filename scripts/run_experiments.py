@@ -26,7 +26,7 @@ import torch  # noqa: E402
 from symba.baselines import NearestNeighbour  # noqa: E402
 from symba.data import load_dir  # noqa: E402
 from symba.evaluate import summarize  # noqa: E402
-from symba.experiments import grid, run_filename, with_overrides  # noqa: E402
+from symba.experiments import final_grid, grid, run_filename, with_overrides  # noqa: E402
 from symba.prepare import PrepConfig  # noqa: E402
 from symba.train import ExperimentConfig, build_sets, run_experiment, score_prediction  # noqa: E402
 
@@ -34,7 +34,11 @@ from symba.train import ExperimentConfig, build_sets, run_experiment, score_pred
 def run_retrieval(records, splits: list[tuple[str, int]], theory: str, out_dir: Path):
     for split, seed in splits:
         for name, prep in (("retrieval_raw", PrepConfig("renumber", False, "raw")),
-                           ("retrieval_physics", PrepConfig("class", True, "prefix"))):
+                           ("retrieval_physics", PrepConfig("class", True, "prefix")),
+                           ("retrieval_charge", PrepConfig("class", True, "prefix", charge=True)),
+                           ("retrieval_process", PrepConfig("class", True, "prefix", process=True, charge=theory == "QED"))):
+            if prep.charge and theory != "QED":
+                continue
             cfg = ExperimentConfig(name=name, theory=theory, split=split, seed=seed, prep=prep, augment=False)
             out = out_dir / run_filename(cfg)
             if out.exists():
@@ -53,7 +57,10 @@ def main():
     ap.add_argument("--raw", default=str(ROOT / "data" / "raw"))
     ap.add_argument("--out", default=str(ROOT / "results" / "runs"))
     ap.add_argument("--theory", choices=["QED", "QCD"], required=True)
-    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    ap.add_argument("--seeds", type=int, nargs="+", default=None)
+    ap.add_argument("--final", action="store_true", help="the final comparison grid (seed 42, charge factor, hardest split)")
+    ap.add_argument("--batch", type=int, default=None, help="override batch size")
+    ap.add_argument("--eval-every", type=int, default=None, help="epochs between validation passes")
     ap.add_argument("--only", nargs="*", default=None, help="run names to keep, e.g. A4_full")
     ap.add_argument("--splits", nargs="*", default=None, help="split prefixes to keep: random flavor groupfold")
     ap.add_argument("--epochs", type=int, default=None)
@@ -72,7 +79,10 @@ def main():
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     records = load_dir(args.raw, theory=args.theory)
-    runs = grid(args.theory, seeds=tuple(args.seeds))
+    if args.final:
+        runs = final_grid(args.theory, seeds=tuple(args.seeds or (42, 0, 1, 2)))
+    else:
+        runs = grid(args.theory, seeds=tuple(args.seeds or (0, 1, 2)))
     if args.only:
         runs = [r for r in runs if r.name in args.only]
     if args.splits:
@@ -89,6 +99,10 @@ def main():
             cfg = with_overrides(cfg, epochs=args.epochs)
         if args.patience:
             cfg = with_overrides(cfg, patience=args.patience)
+        if args.batch:
+            cfg = with_overrides(cfg, batch_size=args.batch)
+        if args.eval_every:
+            cfg = with_overrides(cfg, eval_every=args.eval_every)
         if args.lr:
             cfg = with_overrides(cfg, lr=args.lr)
         if args.model:

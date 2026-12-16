@@ -10,3 +10,4 @@ results/logs/
 backup_before_*/
 *.pid
 in_progress/
+results/final/checkpoints/

@@ -77,6 +77,19 @@ class Seq2SeqTransformer(nn.Module):
         )
         return self.out(h)
 
+    def step(self, last: torch.Tensor, t: int, cache: list, memory: torch.Tensor, src_mask: torch.Tensor):
+        """Logits for the next token given only the newest one. ``cache`` holds one
+        entry per decoder layer (None at the start) and is updated in place. Same
+        result as ``decode`` on the full prefix, without recomputing that prefix."""
+        h = self.drop(self.tgt_emb(last).unsqueeze(1) * self.scale + self.pos.pe[t])
+        for i, layer in enumerate(self.transformer.decoder.layers):
+            x = layer.norm1(h)
+            cache[i] = x if cache[i] is None else torch.cat([cache[i], x], 1)
+            h = h + layer.self_attn(x, cache[i], cache[i], need_weights=False)[0]
+            h = h + layer.multihead_attn(layer.norm2(h), memory, memory, key_padding_mask=src_mask, need_weights=False)[0]
+            h = h + layer.linear2(layer.activation(layer.linear1(layer.norm3(h))))
+        return self.out(self.transformer.decoder.norm(h))[:, 0]
+
     def forward(self, src: torch.Tensor, tgt_in: torch.Tensor) -> torch.Tensor:
         memory, src_mask = self.encode(src)
         return self.decode(tgt_in, memory, src_mask)

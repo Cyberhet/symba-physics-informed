@@ -69,7 +69,7 @@ def symmetry_vote(model, rec, prep, sv, tv, max_len: int, beam: int = 5, grammar
             e = tokens_to_expr(c.tokens, prep.target, ex.mapping)
             if e is None:
                 continue
-            e = relabel_expr(e, back)
+            e = relabel_expr(e, back) * sp.Rational(ex.scale)
             for grp in groups:
                 if numerically_equal(e, grp.expr, legs):
                     break
